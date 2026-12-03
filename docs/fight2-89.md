@@ -75,55 +75,55 @@ The 89 build moves in 12-pixel steps and uses 12 × 12 fighter tiles. Melee rang
 
 | Lines | Section | Behavior |
 | --- | --- | --- |
-| [1–19](../source/fight2-89/exe.tibasic#L1-L19) | Startup | Switches to `fight2`, configures the graph, initializes two life bars per fighter, and displays the title and credits. |
-| [20–42](../source/fight2-89/exe.tibasic#L20-L42) | Round setup | Resets positions, vitality, and Neo energy. Restores both HUD pictures, builds both fighters via `zdraw`, draws round-win markers, and animates the round and FIGHT notices. |
-| [43–88](../source/fight2-89/exe.tibasic#L43-L88) | Player polling | Updates the two Neo-energy readouts and checks for knockouts. Routes basic attacks, pause, and quit. The arrow branches clear and redraw the fighter around a position update. Anti-Neo spends two Neo energy to zero the CPU counter. The other branches enforce energy and finisher requirements. |
-| [89–111](../source/fight2-89/exe.tibasic#L89-L111) | CPU decision | Chooses one of seven outcomes with `rand(7)`. It can move, punch, kick, shoot Neo, or attempt Zap or Death Beam when eligible. If nothing runs it returns to player polling. |
-| [112–136](../source/fight2-89/exe.tibasic#L112-L136) | Hydra Blast | Clears the CPU sprite, places the hydra graphic at that position, sends a projectile across the arena, then draws and clears expanding rings before announcing the win. |
-| [137–157](../source/fight2-89/exe.tibasic#L137-L157) | Flares | Sweeps a right-facing projectile along the head, torso, and leg rows and plays an extended rumble before announcing the win. |
-| [158–176](../source/fight2-89/exe.tibasic#L158-L176) | Player Death Beam | Draws the upper and lower beam edges, repeatedly fills and clears the interior with horizontal pixel lines, then clears the beam and ends the match. |
-| [177–200](../source/fight2-89/exe.tibasic#L177-L200) | Blade | Stages the fighters at fixed positions. Captures picture strips, animates them down the screen, replaces part of the CPU sprite with its head, and ends the match. The TI-89 temporarily saves the whole graph as local picture `z` to capture a blank strip. |
-| [201–215](../source/fight2-89/exe.tibasic#L201-L215) | Player kick | Shows the kick pose. A close-range hit deals ten damage and earns one Neo energy up to nine. A miss delays. Both paths restore the stance. |
-| [216–232](../source/fight2-89/exe.tibasic#L216-L232) | Player Neo | Charges and animates a projectile, deals five damage, and increases player Neo energy up to nine. |
-| [233–248](../source/fight2-89/exe.tibasic#L233-L248) | Player punch | Replaces the arm with a punch frame, checks close range, and deals ten damage and awards Neo energy on a hit. Clears the attack frame afterward. |
-| [249–273](../source/fight2-89/exe.tibasic#L249-L273) | Chain | Shows a chain across the gap, pulls the CPU in for ten damage, and pushes it back out for five more. Costs two Neo energy. |
-| [274–289](../source/fight2-89/exe.tibasic#L274-L289) | Player Zap | Draws a chain and flashes the CPU five times. Applies twenty damage and costs three Neo energy. |
-| [290–309](../source/fight2-89/exe.tibasic#L290-L309) | Hyper-Neo | Repeatedly draws and clears a row of projectile tiles. Deals twenty damage, spends three Neo energy, and redraws both fighters. |
-| [310–328](../source/fight2-89/exe.tibasic#L310-L328) | CPU Death Beam | Mirrors the beam toward the player. The final erase command names `b` as an endpoint even though the preceding erase commands use zero. It then displays the CPU victory message and branches to cleanup. |
-| [329–343](../source/fight2-89/exe.tibasic#L329-L343) | CPU kick | Swaps in kick frames and checks close range. A hit deals ten damage and earns Neo energy. A miss delays. Restores the stance and passes control back. |
-| [344–360](../source/fight2-89/exe.tibasic#L344-L360) | CPU Neo | Sends the left-facing projectile toward the player, deals five damage, and earns Neo energy. |
-| [361–376](../source/fight2-89/exe.tibasic#L361-L376) | CPU punch | Animates a punch, applies ten damage and gains Neo energy on a close-range hit, then clears the punching frame and restores the stance. |
-| [377–392](../source/fight2-89/exe.tibasic#L377-L392) | CPU Zap | Draws the chain toward the player and flashes the player sprite. Deals twenty damage and costs three CPU Neo energy. |
-| [393–403](../source/fight2-89/exe.tibasic#L393-L403) | Player knockout | Clears sprite pieces in stages, displays the loss, removes one player life bar, and starts another round if the player still has a bar. |
-| [404–413](../source/fight2-89/exe.tibasic#L404-L413) | CPU knockout | Mirrors the defeat effect for the CPU, displays the win, and starts another round if the CPU still has a bar. |
-| [414–420](../source/fight2-89/exe.tibasic#L414-L420) | Cleanup | Clears the graph, deletes the four shared vitality and position variables, selects `main`, turns axes on, and selects Home for Split 1 App. |
+| [1–53](../source/fight2-89/exe.tibasic#L1-L53) | Startup | Switches to `fight2`, configures the graph, initializes two life bars per fighter, and displays the title and credits. |
+| [54–76](../source/fight2-89/exe.tibasic#L54-L76) | Round setup | Resets positions, vitality, and Neo energy. Restores both HUD pictures, builds both fighters via `zdraw`, draws round-win markers, and animates the round and FIGHT notices. |
+| [77–122](../source/fight2-89/exe.tibasic#L77-L122) | Player polling | Updates the two Neo-energy readouts and checks for knockouts. Routes basic attacks, pause, and quit. The arrow branches clear and redraw the fighter around a position update. Anti-Neo spends two Neo energy to zero the CPU counter. The other branches enforce energy and finisher requirements. |
+| [123–145](../source/fight2-89/exe.tibasic#L123-L145) | CPU decision | Chooses one of seven outcomes with `rand(7)`. It can move, punch, kick, shoot Neo, or attempt Zap or Death Beam when eligible. If nothing runs it returns to player polling. |
+| [146–170](../source/fight2-89/exe.tibasic#L146-L170) | Hydra Blast | Clears the CPU sprite, places the hydra graphic at that position, sends a projectile across the arena, then draws and clears expanding rings before announcing the win. |
+| [171–191](../source/fight2-89/exe.tibasic#L171-L191) | Flares | Sweeps a right-facing projectile along the head, torso, and leg rows and plays an extended rumble before announcing the win. |
+| [192–210](../source/fight2-89/exe.tibasic#L192-L210) | Player Death Beam | Draws the upper and lower beam edges, repeatedly fills and clears the interior with horizontal pixel lines, then clears the beam and ends the match. |
+| [211–234](../source/fight2-89/exe.tibasic#L211-L234) | Blade | Stages the fighters at fixed positions. Captures picture strips, animates them down the screen, replaces part of the CPU sprite with its head, and ends the match. The TI-89 temporarily saves the whole graph as local picture `z` to capture a blank strip. |
+| [235–249](../source/fight2-89/exe.tibasic#L235-L249) | Player kick | Shows the kick pose. A close-range hit deals ten damage and earns one Neo energy up to nine. A miss delays. Both paths restore the stance. |
+| [250–266](../source/fight2-89/exe.tibasic#L250-L266) | Player Neo | Charges and animates a projectile, deals five damage, and increases player Neo energy up to nine. |
+| [267–282](../source/fight2-89/exe.tibasic#L267-L282) | Player punch | Replaces the arm with a punch frame, checks close range, and deals ten damage and awards Neo energy on a hit. Clears the attack frame afterward. |
+| [283–307](../source/fight2-89/exe.tibasic#L283-L307) | Chain | Shows a chain across the gap, pulls the CPU in for ten damage, and pushes it back out for five more. Costs two Neo energy. |
+| [308–323](../source/fight2-89/exe.tibasic#L308-L323) | Player Zap | Draws a chain and flashes the CPU five times. Applies twenty damage and costs three Neo energy. |
+| [324–343](../source/fight2-89/exe.tibasic#L324-L343) | Hyper-Neo | Repeatedly draws and clears a row of projectile tiles. Deals twenty damage, spends three Neo energy, and redraws both fighters. |
+| [344–362](../source/fight2-89/exe.tibasic#L344-L362) | CPU Death Beam | Mirrors the beam toward the player. The final erase command names `b` as an endpoint even though the preceding erase commands use zero. It then displays the CPU victory message and branches to cleanup. |
+| [363–377](../source/fight2-89/exe.tibasic#L363-L377) | CPU kick | Swaps in kick frames and checks close range. A hit deals ten damage and earns Neo energy. A miss delays. Restores the stance and passes control back. |
+| [378–394](../source/fight2-89/exe.tibasic#L378-L394) | CPU Neo | Sends the left-facing projectile toward the player, deals five damage, and earns Neo energy. |
+| [395–410](../source/fight2-89/exe.tibasic#L395-L410) | CPU punch | Animates a punch, applies ten damage and gains Neo energy on a close-range hit, then clears the punching frame and restores the stance. |
+| [411–426](../source/fight2-89/exe.tibasic#L411-L426) | CPU Zap | Draws the chain toward the player and flashes the player sprite. Deals twenty damage and costs three CPU Neo energy. |
+| [427–437](../source/fight2-89/exe.tibasic#L427-L437) | Player knockout | Clears sprite pieces in stages, displays the loss, removes one player life bar, and starts another round if the player still has a bar. |
+| [438–447](../source/fight2-89/exe.tibasic#L438-L447) | CPU knockout | Mirrors the defeat effect for the CPU, displays the win, and starts another round if the CPU still has a bar. |
+| [448–454](../source/fight2-89/exe.tibasic#L448-L454) | Cleanup | Clears the graph, deletes the four shared vitality and position variables, selects `main`, turns axes on, and selects Home for Split 1 App. |
 
 ### `zdelay`
 
 | Lines | Section | Behavior |
 | --- | --- | --- |
-| [1–3](../source/fight2-89/zdelay.tibasic#L1-L3) | Input | Receives `y`, the requested loop count, and declares the local counter `x`. |
-| [4–6](../source/fight2-89/zdelay.tibasic#L4-L6) | Busy wait | Runs an empty loop from 1 through `y`. The visible delay depends on calculator or emulator speed. |
+| [1–6](../source/fight2-89/zdelay.tibasic#L1-L6) | Input | Receives `y`, the requested loop count, and declares the local counter `x`. |
+| [7–9](../source/fight2-89/zdelay.tibasic#L7-L9) | Busy wait | Runs an empty loop from 1 through `y`. The visible delay depends on calculator or emulator speed. |
 
 ### `zdraw`
 
 | Lines | Section | Behavior |
 | --- | --- | --- |
-| [1–4](../source/fight2-89/zdraw.tibasic#L1-L4) | Inputs | `player` selects the fighter and `method` selects draw (1) or erase (0). |
-| [5–17](../source/fight2-89/zdraw.tibasic#L5-L17) | Draw branches | Draws the head, torso, facing arm, and standing legs at `ax` or `bx`. The arm offset points toward the other fighter. |
-| [18–32](../source/fight2-89/zdraw.tibasic#L18-L32) | Erase branches | Replaces those four tiles with `znl` before movement or defeat effects. |
+| [1–17](../source/fight2-89/zdraw.tibasic#L1-L17) | Inputs | `player` selects the fighter and `method` selects draw (1) or erase (0). |
+| [18–30](../source/fight2-89/zdraw.tibasic#L18-L30) | Draw branches | Draws the head, torso, facing arm, and standing legs at `ax` or `bx`. The arm offset points toward the other fighter. |
+| [31–45](../source/fight2-89/zdraw.tibasic#L31-L45) | Erase branches | Replaces those four tiles with `znl` before movement or defeat effects. |
 
 ### `zrumble`
 
 | Lines | Section | Behavior |
 | --- | --- | --- |
-| [1–4](../source/fight2-89/zrumble.tibasic#L1-L4) | Capture | Receives the shake count `z` and saves the current graph as a local picture. |
-| [5–10](../source/fight2-89/zrumble.tibasic#L5-L10) | Shake | Recalls the saved picture at rows 2 and 0 once per shake cycle, returning it to its original alignment. |
+| [1–9](../source/fight2-89/zrumble.tibasic#L1-L9) | Capture | Receives the shake count `z` and saves the current graph as a local picture. |
+| [10–15](../source/fight2-89/zrumble.tibasic#L10-L15) | Shake | Recalls the saved picture at rows 2 and 0 once per shake cycle, returning it to its original alignment. |
 
 ### `zvital`
 
 | Lines | Section | Behavior |
 | --- | --- | --- |
-| [1–3](../source/fight2-89/zvital.tibasic#L1-L3) | Inputs | Receives a fighter number and damage amount, then declares a local drawing counter. |
-| [4–10](../source/fight2-89/zvital.tibasic#L4-L10) | Player vitality | Moves from the current left bar endpoint toward the center and stops at its boundary. Draws pixels at row 3. |
-| [11–18](../source/fight2-89/zvital.tibasic#L11-L18) | CPU vitality | Mirrors the operation, counting down from the right bar endpoint. The caller updates numeric health after this helper draws the damage. |
+| [1–9](../source/fight2-89/zvital.tibasic#L1-L9) | Inputs | Receives a fighter number and damage amount, then declares a local drawing counter. |
+| [10–16](../source/fight2-89/zvital.tibasic#L10-L16) | Player vitality | Moves from the current left bar endpoint toward the center and stops at its boundary. Draws pixels at row 3. |
+| [17–24](../source/fight2-89/zvital.tibasic#L17-L24) | CPU vitality | Mirrors the operation, counting down from the right bar endpoint. The caller updates numeric health after this helper draws the damage. |

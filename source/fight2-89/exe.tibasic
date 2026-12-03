@@ -1,6 +1,40 @@
 exe()
 Prgm
   Local a1,a3,akey,b1,b3,bkey,blade0,blade1,rd,x,y,z
+  © Program variables
+  © a1 = Player life bars remaining. Starts at 2.
+  © a3 = Player Neo energy. Starts at 0 each round and caps at 9.
+  © akey = Most recent player key code returned by getkey().
+  © b1 = CPU life bars remaining. Starts at 2.
+  © b3 = CPU Neo energy. Starts at 0 each round and caps at 9.
+  © bkey = CPU action roll from rand(7).
+  © blade0 = Temporary blank picture strip used to erase the previous Blade animation frame.
+  © blade1 = Temporary picture strip captured from the arena for the moving Blade frame.
+  © rd = Round number, incremented when the arena resets.
+  © x = Outer animation counter or pixel column for effects, projectiles, and movement.
+  © y = Inner drawing counter. Holds a beam row or a projectile column.
+  © z = Temporary full-graph picture saved and restored while capturing the blank Blade strip.
+  © ax = Player sprite's left pixel column. Shared with zdraw.
+  © bx = CPU sprite's left pixel column. Shared with zdraw.
+  © a2 = Player vitality on the current life bar. Starts each round at 75 and is read by zvital.
+  © b2 = CPU vitality on the current life bar. Starts each round at 75 and is read by zvital.
+  © b = Last CPU Death Beam erase line's endpoint column. This program does not assign it.
+  © Picture variables from the calculator group
+  © za1b = CPU head picture, also used during Blade.
+  © zb2 = Punch, charge, or chain picture.
+  © zb3a = Right-facing arm picture.
+  © zb3b = Left-facing arm picture.
+  © zb4a = Right-facing strike picture.
+  © zb4b = Left-facing strike picture.
+  © zb5a = Right-facing Neo projectile picture.
+  © zb5b = Left-facing Neo projectile picture.
+  © zc1 = Standing legs picture.
+  © zc2 = Vertical leg picture for the kick pose.
+  © zhl = Hydra Blast effect picture.
+  © znl = Blank tile used to erase a sprite or effect.
+  © zv = Round-win heart marker.
+  © zz1 = Upper HUD picture for the vitality bars.
+  © zz2 = Lower HUD picture for the Neo-energy counters.
   setFold(fight2)
   setMode("Graph","FUNCTION")
   setMode("Split Screen","FULL")

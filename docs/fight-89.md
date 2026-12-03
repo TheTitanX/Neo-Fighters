@@ -68,42 +68,42 @@ The 89 build moves in 12-pixel steps and uses 12 × 12 fighter tiles. Melee rang
 
 | Lines | Section | Behavior |
 | --- | --- | --- |
-| [1–12](../source/fight-89/exe.tibasic#L1-L12) | Startup | Declares local variables, switches to the game folder, configures the full-screen graph, turns off axes, plots, and functions, and clears the drawing. |
-| [13–20](../source/fight-89/exe.tibasic#L13-L20) | Match setup | Gives each fighter two life bars, resets the round counter, and displays the title and credits. |
-| [21–42](../source/fight-89/exe.tibasic#L21-L42) | Round setup (`θ`) | Increments the round, resets positions, health, and Neo energy, then draws the HUD, both fighters, and any round-win markers. |
-| [43–60](../source/fight-89/exe.tibasic#L43-L60) | Player polling (`a`) | Redraws Neo-energy counters, checks both health totals for a knockout, and polls for Punch, Kick, Neo, Pause, or Quit. |
-| [61–78](../source/fight-89/exe.tibasic#L61-L78) | Player movement | Erases the current sprite, changes its horizontal position within the arena and separation limits, and redraws it. |
-| [79–99](../source/fight-89/exe.tibasic#L79-L99) | Player special moves | Recharge restores one point of health for one Neo energy. The remaining checks dispatch three supers and four finishers after checking the key and energy. Finishers require the CPU to have one point on its final life bar. |
-| [100–119](../source/fight-89/exe.tibasic#L100-L119) | CPU movement (`b`) | Rolls `rand(9)`. Results 1 and 2 attempt to move the CPU left or right within the same spacing rules. |
-| [120–137](../source/fight-89/exe.tibasic#L120-L137) | CPU decision | Rolls 3–5 select basic attacks, 6 can heal, 7 can use its super, and 8 can finish a nearly defeated player. Other outcomes return to player polling. |
-| [138–152](../source/fight-89/exe.tibasic#L138-L152) | CPU punch (`a3`) | Shows the fist at the adjacent tile. A hit requires close range, shakes the graph, removes one health point, and adds one CPU Neo energy up to nine. A miss only delays. |
-| [153–169](../source/fight-89/exe.tibasic#L153-L169) | CPU kick (`a4`) | Uses the kick pose and the same close-range hit rule, then restores the standing legs. |
-| [170–186](../source/fight-89/exe.tibasic#L170-L186) | CPU Neo (`a5`) | Moves a projectile toward the player, deals one point of damage, and awards Neo energy. |
-| [187–206](../source/fight-89/exe.tibasic#L187-L206) | CPU super (`a7`) | Draws and removes expanding circles around the player, restores the sprites, deals three damage for three Neo energy, and returns to the CPU decision label. |
-| [207–220](../source/fight-89/exe.tibasic#L207-L220) | CPU finisher (`a8`) | Animates the player disappearing in stages, displays the CPU victory message, and jumps to cleanup. |
-| [221–235](../source/fight-89/exe.tibasic#L221-L235) | Player punch (`a11`) | Animates a close-range fist strike, removing one CPU health and building one Neo energy on a hit. |
-| [236–252](../source/fight-89/exe.tibasic#L236-L252) | Player kick (`a12`) | Swaps in kick frames, applies the same close-range damage and energy rules, then restores the stance. |
-| [253–269](../source/fight-89/exe.tibasic#L253-L269) | Player Neo (`a15`) | Moves a projectile across the arena, removes one CPU health, builds Neo energy, and passes control to the CPU. |
-| [270–278](../source/fight-89/exe.tibasic#L270-L278) | Head Blast (`a33`) | Flashes a burst over the CPU head, clears that tile, and ends the match with a player victory. |
-| [279–307](../source/fight-89/exe.tibasic#L279-L307) | Chain (`a42`) | Draws chain segments, pulls the CPU closer, plays a short strike sequence, and trades two Neo energy for two damage. |
-| [308–329](../source/fight-89/exe.tibasic#L308-L329) | Zap (`a43`) | Draws a chain and repeatedly hides and redraws the CPU. Clears the effect and trades three Neo energy for three damage. |
-| [330–349](../source/fight-89/exe.tibasic#L330-L349) | Flare (`aa43`) | Expands and erases rings around the CPU, redraws the CPU, and trades three Neo energy for three damage. |
-| [350–362](../source/fight-89/exe.tibasic#L350-L362) | Torch (`a44`) | Sweeps burst sprites across three heights, then displays the player victory message. |
-| [363–376](../source/fight-89/exe.tibasic#L363-L376) | Sink / Quake (`aa44`) | Makes the CPU sink one body segment at a time and ends the match. The ZIP calls this Sink and the on-device readme calls it Quake. |
-| [377–388](../source/fight-89/exe.tibasic#L377-L388) | Munch (`a45`) | Pulls the opponent’s head toward the player and clears it before declaring victory. |
-| [389–401](../source/fight-89/exe.tibasic#L389-L401) | Knockouts (`x`, `y`) | Displays the knockout result. The defeated fighter loses a life bar. If that fighter has a spare, control returns to round setup. |
-| [402–408](../source/fight-89/exe.tibasic#L402-L408) | Cleanup (`z`) | Clears the drawing, selects `main`, turns axes back on, applies standard zoom, and selects Home for Split 1 App. |
+| [1–41](../source/fight-89/exe.tibasic#L1-L41) | Startup | Declares local variables, switches to the game folder, configures the full-screen graph, turns off axes, plots, and functions, and clears the drawing. |
+| [42–49](../source/fight-89/exe.tibasic#L42-L49) | Match setup | Gives each fighter two life bars, resets the round counter, and displays the title and credits. |
+| [50–71](../source/fight-89/exe.tibasic#L50-L71) | Round setup (`θ`) | Increments the round, resets positions, health, and Neo energy, then draws the HUD, both fighters, and any round-win markers. |
+| [72–89](../source/fight-89/exe.tibasic#L72-L89) | Player polling (`a`) | Redraws Neo-energy counters, checks both health totals for a knockout, and polls for Punch, Kick, Neo, Pause, or Quit. |
+| [90–107](../source/fight-89/exe.tibasic#L90-L107) | Player movement | Erases the current sprite, changes its horizontal position within the arena and separation limits, and redraws it. |
+| [108–128](../source/fight-89/exe.tibasic#L108-L128) | Player special moves | Recharge restores one point of health for one Neo energy. The remaining checks dispatch three supers and four finishers after checking the key and energy. Finishers require the CPU to have one point on its final life bar. |
+| [129–148](../source/fight-89/exe.tibasic#L129-L148) | CPU movement (`b`) | Rolls `rand(9)`. Results 1 and 2 attempt to move the CPU left or right within the same spacing rules. |
+| [149–166](../source/fight-89/exe.tibasic#L149-L166) | CPU decision | Rolls 3–5 select basic attacks, 6 can heal, 7 can use its super, and 8 can finish a nearly defeated player. Other outcomes return to player polling. |
+| [167–181](../source/fight-89/exe.tibasic#L167-L181) | CPU punch (`a3`) | Shows the fist at the adjacent tile. A hit requires close range, shakes the graph, removes one health point, and adds one CPU Neo energy up to nine. A miss only delays. |
+| [182–198](../source/fight-89/exe.tibasic#L182-L198) | CPU kick (`a4`) | Uses the kick pose and the same close-range hit rule, then restores the standing legs. |
+| [199–215](../source/fight-89/exe.tibasic#L199-L215) | CPU Neo (`a5`) | Moves a projectile toward the player, deals one point of damage, and awards Neo energy. |
+| [216–235](../source/fight-89/exe.tibasic#L216-L235) | CPU super (`a7`) | Draws and removes expanding circles around the player, restores the sprites, deals three damage for three Neo energy, and returns to the CPU decision label. |
+| [236–249](../source/fight-89/exe.tibasic#L236-L249) | CPU finisher (`a8`) | Animates the player disappearing in stages, displays the CPU victory message, and jumps to cleanup. |
+| [250–264](../source/fight-89/exe.tibasic#L250-L264) | Player punch (`a11`) | Animates a close-range fist strike, removing one CPU health and building one Neo energy on a hit. |
+| [265–281](../source/fight-89/exe.tibasic#L265-L281) | Player kick (`a12`) | Swaps in kick frames, applies the same close-range damage and energy rules, then restores the stance. |
+| [282–298](../source/fight-89/exe.tibasic#L282-L298) | Player Neo (`a15`) | Moves a projectile across the arena, removes one CPU health, builds Neo energy, and passes control to the CPU. |
+| [299–307](../source/fight-89/exe.tibasic#L299-L307) | Head Blast (`a33`) | Flashes a burst over the CPU head, clears that tile, and ends the match with a player victory. |
+| [308–336](../source/fight-89/exe.tibasic#L308-L336) | Chain (`a42`) | Draws chain segments, pulls the CPU closer, plays a short strike sequence, and trades two Neo energy for two damage. |
+| [337–358](../source/fight-89/exe.tibasic#L337-L358) | Zap (`a43`) | Draws a chain and repeatedly hides and redraws the CPU. Clears the effect and trades three Neo energy for three damage. |
+| [359–378](../source/fight-89/exe.tibasic#L359-L378) | Flare (`aa43`) | Expands and erases rings around the CPU, redraws the CPU, and trades three Neo energy for three damage. |
+| [379–391](../source/fight-89/exe.tibasic#L379-L391) | Torch (`a44`) | Sweeps burst sprites across three heights, then displays the player victory message. |
+| [392–405](../source/fight-89/exe.tibasic#L392-L405) | Sink / Quake (`aa44`) | Makes the CPU sink one body segment at a time and ends the match. The ZIP calls this Sink and the on-device readme calls it Quake. |
+| [406–417](../source/fight-89/exe.tibasic#L406-L417) | Munch (`a45`) | Pulls the opponent’s head toward the player and clears it before declaring victory. |
+| [418–430](../source/fight-89/exe.tibasic#L418-L430) | Knockouts (`x`, `y`) | Displays the knockout result. The defeated fighter loses a life bar. If that fighter has a spare, control returns to round setup. |
+| [431–437](../source/fight-89/exe.tibasic#L431-L437) | Cleanup (`z`) | Clears the drawing, selects `main`, turns axes back on, applies standard zoom, and selects Home for Split 1 App. |
 
 ### `delay`
 
 | Lines | Section | Behavior |
 | --- | --- | --- |
-| [1–3](../source/fight-89/delay.tibasic#L1-L3) | Setup | Declares the local counter `x`. |
-| [4–6](../source/fight-89/delay.tibasic#L4-L6) | Busy wait | Runs an empty 25-iteration loop for attack and animation timing. |
+| [1–5](../source/fight-89/delay.tibasic#L1-L5) | Setup | Declares the local counter `x`. |
+| [6–8](../source/fight-89/delay.tibasic#L6-L8) | Busy wait | Runs an empty 25-iteration loop for attack and animation timing. |
 
 ### `rumble`
 
 | Lines | Section | Behavior |
 | --- | --- | --- |
-| [1–4](../source/fight-89/rumble.tibasic#L1-L4) | Capture | Declares local counters and saves the graph as a local picture named `scr`. |
-| [5–10](../source/fight-89/rumble.tibasic#L5-L10) | Shake | Runs five cycles, replacing the graph with the saved picture at rows 2 and 0 to shake the screen and then restore its alignment. |
+| [1–8](../source/fight-89/rumble.tibasic#L1-L8) | Capture | Declares local counters and saves the graph as a local picture named `scr`. |
+| [9–14](../source/fight-89/rumble.tibasic#L9-L14) | Shake | Runs five cycles, replacing the graph with the saved picture at rows 2 and 0 to shake the screen and then restore its alignment. |

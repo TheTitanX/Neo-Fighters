@@ -1,6 +1,35 @@
 exe()
 Prgm
   Local a,b,c,d,e,f,g,h,i,j,r,x,y,z
+  © Program variables
+  © a = Player sprite's left pixel column.
+  © b = CPU sprite's left pixel column.
+  © c = Player health on the current life bar. Starts each round at 17.
+  © d = CPU health on the current life bar. Starts each round at 17.
+  © e = Player Neo energy. Starts at 0 each round and caps at 9.
+  © f = CPU Neo energy. Starts at 0 each round and caps at 9.
+  © g = Player life bars remaining. Starts at 2.
+  © h = CPU life bars remaining. Starts at 2.
+  © i = Most recent player key code returned by getkey().
+  © j = CPU action roll from rand(9).
+  © r = Round number, incremented when the arena resets.
+  © x = Outer drawing and animation counter. Can hold a row, column, graph coordinate, or frame index.
+  © y = Inner counter for projectile delays, sprite rows, and nested animation loops.
+  © z = Declared local with no data use in this build. Lbl z marks cleanup.
+  © Picture variables from the calculator group
+  © bot = Lower HUD picture for the Neo-energy counters.
+  © fbl = Neo projectile and burst effect.
+  © fc1 = Player head picture.
+  © fc2 = CPU head picture.
+  © fst = Fist and chain picture. The archived picture is blank on this build.
+  © lg1 = Standing legs picture.
+  © lg2 = Vertical leg picture for the kick pose.
+  © lg3 = Right-facing diagonal strike picture.
+  © lg4 = Left-facing diagonal strike picture.
+  © nil = Blank tile used to erase a sprite or effect.
+  © top = Upper HUD picture for the health bars.
+  © tr1 = Standing torso picture.
+  © vic = Round-win heart marker.
   setFold(fight)
   setMode("Graph","FUNCTION")
   setMode("Split Screen","FULL")

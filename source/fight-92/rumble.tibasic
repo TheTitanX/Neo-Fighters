@@ -1,6 +1,10 @@
 rumble()
 Prgm
   Local scr,x,y
+  © Program variables
+  © scr = Local picture captured from the graph before shaking it.
+  © x = Outer counter for five shake cycles.
+  © y = Vertical picture offset, alternating between rows 2 and 0.
   StoPic scr
   For x,1,5
     For y,2,0,⁻2

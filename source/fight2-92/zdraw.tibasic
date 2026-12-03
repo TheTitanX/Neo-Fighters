@@ -1,6 +1,19 @@
 zdraw(player,method)
 Prgm
   Local method,player
+  © Program variables
+  © player = Fighter selector. 1 selects the player and 2 selects the CPU.
+  © method = Operation selector. 1 draws the fighter and 0 erases it.
+  © ax = Player sprite's left pixel column, set by exe.
+  © bx = CPU sprite's left pixel column, set by exe.
+  © Picture variables from the calculator group
+  © za1a = Player head picture.
+  © za1b = CPU head picture, also used during Blade.
+  © zb1 = Standing center torso picture.
+  © zb3a = Right-facing arm picture.
+  © zb3b = Left-facing arm picture.
+  © zc1 = Standing legs picture.
+  © znl = Blank tile used to erase a sprite or effect.
   If method=1 Then
     If player=1 Then
       RclPic za1a,32,ax

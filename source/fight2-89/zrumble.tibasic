@@ -1,6 +1,11 @@
 zrumble(z)
 Prgm
   Local scr,x,y,z
+  © Program variables
+  © scr = Local picture captured from the graph before shaking it.
+  © x = Outer counter for the requested shake cycles.
+  © y = Vertical picture offset, alternating between rows 2 and 0.
+  © z = Caller-supplied number of shake cycles.
   StoPic scr
   For x,1,z
     For y,2,0,⁻2

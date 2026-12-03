@@ -1,6 +1,8 @@
 delay()
 Prgm
   Local x
+  © Program variables
+  © x = Local counter for the fixed 25-iteration delay.
   For x,1,25
   EndFor
 EndPrgm

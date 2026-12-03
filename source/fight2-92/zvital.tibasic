@@ -1,6 +1,12 @@
 zvital(player,y)
 Prgm
   Local player,x,y
+  © Program variables
+  © player = Vitality bar selector. 1 selects the player and 2 selects the CPU.
+  © x = Pixel column being marked. Advances right on the player's bar and left on the CPU's bar.
+  © y = Incoming damage passed by the caller, in vitality points.
+  © a2 = Player vitality before damage, read from the fight2 folder to locate the bar endpoint.
+  © b2 = CPU vitality before damage, read from the fight2 folder to locate the bar endpoint.
   If player=1 Then
     For x,103-a2,(103-a2)+y
       If x≥103
