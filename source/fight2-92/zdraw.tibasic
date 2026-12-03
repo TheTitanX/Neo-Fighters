@@ -1,0 +1,32 @@
+zdraw(player,method)
+Prgm
+  Local method,player
+  If method=1 Then
+    If player=1 Then
+      RclPic za1a,32,ax
+      RclPic zb1,48,ax
+      RclPic zb3a,48,ax+16
+      RclPic zc1,64,ax
+    EndIf
+    If player=2 Then
+      RclPic za1b,32,bx
+      RclPic zb1,48,bx
+      RclPic zb3b,48,bx-16
+      RclPic zc1,64,bx
+    EndIf
+  EndIf
+  If method=0 Then
+    If player=1 Then
+      RplcPic znl,32,ax
+      RplcPic znl,48,ax
+      RplcPic znl,48,ax+16
+      RplcPic znl,64,ax
+    EndIf
+    If player=2 Then
+      RplcPic znl,32,bx
+      RplcPic znl,48,bx
+      RplcPic znl,48,bx-16
+      RplcPic znl,64,bx
+    EndIf
+  EndIf
+EndPrgm

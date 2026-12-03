@@ -1,0 +1,6 @@
+delay()
+Prgm
+  Local x
+  For x,1,25
+  EndFor
+EndPrgm

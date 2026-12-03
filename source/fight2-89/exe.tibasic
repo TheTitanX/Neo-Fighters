@@ -1,0 +1,420 @@
+exe()
+Prgm
+  Local a1,a3,akey,b1,b3,bkey,blade0,blade1,rd,x,y,z
+  setFold(fight2)
+  setMode("Graph","FUNCTION")
+  setMode("Split Screen","FULL")
+  setGraph("Axes","OFF")
+  PlotsOff
+  FnOff
+  ZoomStd
+  2→a1
+  2→b1
+  0→rd
+  Dialog
+    Title "Nℯ°-Fighters II v89.0"
+    Text "By Michael Lee Brünner"
+    Text "©2000 Titan Entertainment Inc."
+    Text "http://titaninc.cjb.net/"
+  EndDlog
+  Lbl θ
+  ClrDraw
+  rd+1→rd
+  13→ax
+  133→bx
+  75→a2
+  75→b2
+  0→a3
+  0→b3
+  RclPic zz1
+  RclPic zz2,62,0
+  zdraw(1,1)
+  zdraw(2,1)
+  If a1=1
+    RclPic zv,8,139
+  If b1=1
+    RclPic zv,8,15
+  PxlText 32,58,"Round "&string(rd)
+  zdelay(75)
+  PxlText 32,58,"       "
+  PxlText 32,63,"FIGHT!"
+  zrumble(2)
+  PxlText 32,63,"      "
+  Lbl a
+  PxlText 66,4,string(a3)
+  PxlText 66,148,string(b3)
+  If a2≤0
+    Goto x
+  If b2≤0
+    Goto y
+  getkey()→akey
+  If akey=268
+    Goto apunch
+  If akey=269
+    Goto akick
+  If akey=272
+    Goto aneo
+  If akey=13
+    Pause
+  If akey=264
+    Goto z
+  If (akey=337) and (ax≠1) Then
+    zdraw(1,0)
+    ax-12→ax
+    zdraw(1,1)
+  EndIf
+  If (akey=340) and (ax≠(bx-36)) Then
+    zdraw(1,0)
+    ax+12→ax
+    zdraw(1,1)
+  EndIf
+  If (akey=277) and (a3≥2) Then
+    a3-2→a3
+    0→b3
+  EndIf
+  If (akey=266) and (a3≥2)
+    Goto asuper2
+  If (akey=278) and (a3≥3)
+    Goto asuper3
+  If (akey=257) and (a3≥3)
+    Goto asuper4
+  If (((akey=120) and (a3≥3)) and (b1=1)) and (b2≤10)
+    Goto afatal1
+  If (((akey=121) and (a3≥4)) and (b1=1)) and (b2≤10)
+    Goto afatal2
+  If (((akey=122) and (a3≥4)) and (b1=1)) and (b2≤10)
+    Goto afatal3
+  If (((akey=116) and (a3≥5)) and (b1=1)) and (b2≤10)
+    Goto afatal4
+  Lbl b
+  rand(7)→bkey
+  If (bkey=1) and (bx≠(ax+36)) Then
+    zdraw(2,0)
+    bx-12→bx
+    zdraw(2,1)
+  EndIf
+  If (bkey=2) and (bx≠145) Then
+    zdraw(2,0)
+    bx+12→bx
+    zdraw(2,1)
+  EndIf
+  If bkey=3
+    Goto bpunch
+  If bkey=4
+    Goto bkick
+  If bkey=5
+    Goto bneo
+  If (bkey=6) and (b3≥3)
+    Goto bsuper3
+  If (((bkey=7) and (b3≥4)) and (a1=1)) and (a2≤10)
+    Goto bfatal3
+  Goto a
+  Lbl afatal1
+  RclPic zb4a,20,ax+12
+  zdelay(75)
+  zdraw(2,0)
+  zrumble(2)
+  RplcPic zhl,20,bx
+  zrumble(10)
+  RplcPic znl,20,ax+12
+  RplcPic zb2,32,ax+12
+  RplcPic zb5a,32,ax+24
+  zdelay(50)
+  RplcPic zb3a,32,ax+12
+  For x,ax+24,bx-12,12
+    RclPic zb5a,32,x
+    zdelay(5)
+    RplcPic znl,32,x
+  EndFor
+  For x,1,12
+    PxlCrcl 38,bx+12,x
+  EndFor
+  For x,1,12
+    PxlCrcl 38,bx+12,x,0
+  EndFor
+  Text "Nℯ°-FATALITY!  YOU Win!"
+  Goto z
+  Lbl afatal2
+  RclPic zb4a,20,ax+12
+  zdelay(75)
+  For x,ax+24,145,12
+    RplcPic zb5a,20,x
+    zdelay(2)
+    RplcPic znl,20,x
+  EndFor
+  For x,ax+24,145,12
+    RplcPic zb5a,32,x
+    zdelay(2)
+    RplcPic znl,32,x
+  EndFor
+  For x,ax+24,145,12
+    RplcPic zb5a,44,x
+    zdelay(2)
+    RplcPic znl,44,x
+  EndFor
+  zrumble(20)
+  Text "Nℯ°-FATALITY!  YOU Win!"
+  Goto z
+  Lbl afatal3
+  RplcPic zb2,32,ax+12
+  RplcPic zb5a,32,ax+24
+  zdelay(50)
+  PxlLine 32,ax+24,32,158
+  PxlLine 43,ax+24,43,158
+  For x,1,10
+    For y,33,42
+      PxlLine y,ax+24,y,158
+    EndFor
+    For y,33,42
+      PxlLine y,ax+24,y,158,0
+    EndFor
+  EndFor
+  PxlLine 32,ax+24,32,158,0
+  PxlLine 43,ax+24,43,158,0
+  zrumble(20)
+  Text "Nℯ°-FATALITY!  YOU Win!"
+  Goto z
+  Lbl afatal4
+  zdraw(1,0)
+  25→ax
+  zdraw(1,1)
+  RplcPic zb4a,20,ax+12
+  zdelay(50)
+  zdraw(2,0)
+  121→bx
+  zdraw(2,1)
+  zrumble(2)
+  zdelay(50)
+  StoPic blade1,0,79,80,13
+  StoPic z
+  ClrDraw
+  StoPic blade0,0,79,80,13
+  RclPic z
+  For x,2,20,2
+    RplcPic blade0,x-2,79
+    RplcPic blade1,x,79
+  EndFor
+  RplcPic za1b,44,bx-12
+  zrumble(20)
+  Text "Nℯ°-FATALITY!  YOU Win!"
+  Goto z
+  Lbl akick
+  RplcPic zc2,44,ax
+  RplcPic zb4a,32,ax+12
+  If ax=(bx-36) Then
+    zrumble(5)
+    zvital(2,10)
+    b2-10→b2
+    If a3≠9
+      a3+1→a3
+  Else
+    zdelay(10)
+  EndIf
+  RplcPic zc1,44,ax
+  RplcPic zb3a,32,ax+12
+  Goto b
+  Lbl aneo
+  RplcPic zb2,32,ax+12
+  RplcPic zb5a,32,ax+24
+  zdelay(50)
+  RplcPic zb3a,32,ax+12
+  For x,ax+24,bx-24,12
+    RclPic zb5a,32,x
+    zdelay(5)
+    RplcPic znl,32,x
+  EndFor
+  zrumble(5)
+  zvital(2,5)
+  b2-5→b2
+  If a3≠9
+    a3+1→a3
+  RplcPic zb3b,32,bx-12
+  Goto b
+  Lbl apunch
+  RplcPic zb2,32,ax+12
+  RplcPic zb3a,32,ax+24
+  If ax=(bx-36) Then
+    zrumble(5)
+    zvital(2,10)
+    b2-10→b2
+    If a3≠9
+      a3+1→a3
+  Else
+    zdelay(10)
+  EndIf
+  RplcPic znl,32,ax+24
+  RplcPic zb3a,32,ax+12
+  RplcPic zb3b,32,bx-12
+  Goto b
+  Lbl asuper2
+  For x,ax+24,bx-24,12
+    RclPic zb2,32,x
+  EndFor
+  For x,bx,ax+48,⁻12
+    zdraw(2,0)
+    bx-12→bx
+    zdraw(2,1)
+  EndFor
+  RplcPic zb2,32,ax+12
+  RplcPic zb3a,32,ax+24
+  zrumble(10)
+  zvital(2,10)
+  b2-10→b2
+  RplcPic zb3a,32,ax+12
+  For x,bx+12,145,12
+    zdraw(2,0)
+    bx+12→bx
+    zdraw(2,1)
+  EndFor
+  zrumble(10)
+  zvital(2,5)
+  b2-5→b2
+  a3-2→a3
+  Goto b
+  Lbl asuper3
+  For x,ax+24,bx-24,12
+    RclPic zb2,32,x
+  EndFor
+  For x,1,5
+    zdraw(2,0)
+    zrumble(1)
+    zdraw(2,1)
+  EndFor
+  zvital(2,20)
+  For x,ax+24,bx-24,12
+    RplcPic znl,32,x
+  EndFor
+  b2-20→b2
+  a3-3→a3
+  Goto b
+  Lbl asuper4
+  RplcPic zb2,32,ax+12
+  RclPic zb5a,32,ax+24
+  zdelay(50)
+  For x,1,5
+    For y,ax+24,145,12
+      RplcPic zb5a,32,y
+    EndFor
+    zrumble(1)
+    For y,ax+24,145,12
+      RplcPic znl,32,y
+    EndFor
+    zrumble(1)
+  EndFor
+  zvital(2,20)
+  b2-20→b2
+  a3-3→a3
+  zdraw(1,1)
+  zdraw(2,1)
+  Goto b
+  Lbl bfatal3
+  RplcPic zb2,32,bx-12
+  RplcPic zb5b,32,bx-24
+  zdelay(50)
+  PxlLine 32,bx-11,32,0
+  PxlLine 43,bx-11,43,0
+  For x,1,10
+    For y,33,42
+      PxlLine y,bx-11,y,0
+    EndFor
+    For y,33,42
+      PxlLine y,bx-11,y,0,0
+    EndFor
+  EndFor
+  PxlLine 32,bx-11,32,0,0
+  PxlLine 43,bx-11,43,b,0
+  zrumble(20)
+  Text "Nℯ°-FATALITY!  CPU Win!"
+  Goto z
+  Lbl bkick
+  RplcPic zc2,44,bx
+  RplcPic zb4b,32,bx-12
+  If bx=(ax+36) Then
+    zrumble(5)
+    zvital(1,10)
+    a2-10→a2
+    If b3≠9
+      b3+1→b3
+  Else
+    zdelay(10)
+  EndIf
+  RplcPic zc1,44,bx
+  RplcPic zb3b,32,bx-12
+  Goto a
+  Lbl bneo
+  RplcPic zb2,32,bx-12
+  RplcPic zb5b,32,bx-24
+  zdelay(50)
+  RplcPic zb3b,32,bx-12
+  For x,bx-24,ax+24,⁻12
+    RclPic zb5b,32,x
+    zdelay(5)
+    RplcPic znl,32,x
+  EndFor
+  zrumble(5)
+  zvital(1,5)
+  a2-5→a2
+  If b3≠9
+    b3+1→b3
+  RplcPic zb3a,32,ax+12
+  Goto a
+  Lbl bpunch
+  RplcPic zb2,32,bx-12
+  RplcPic zb3b,32,bx-24
+  If bx=(ax+36) Then
+    zrumble(5)
+    zvital(1,10)
+    a2-10→a2
+    If b3≠9
+      b3+1→b3
+  Else
+    zdelay(10)
+  EndIf
+  RplcPic znl,32,bx-24
+  RplcPic zb3b,32,bx-12
+  RplcPic zb3a,32,ax+12
+  Goto a
+  Lbl bsuper3
+  For x,bx-24,ax+24,⁻12
+    RclPic zb2,32,x
+  EndFor
+  For x,1,5
+    zdraw(1,0)
+    zrumble(1)
+    zdraw(1,1)
+  EndFor
+  zvital(1,20)
+  For x,bx-24,ax+24,⁻12
+    RplcPic znl,32,x
+  EndFor
+  a2-20→a2
+  b3-3→b3
+  Goto a
+  Lbl x
+  RplcPic znl,32,ax+12
+  RclPic zb3a,44,ax+12
+  zrumble(5)
+  RplcPic znl,20,ax
+  zrumble(5)
+  Text "CPU Win!   YOU Lose!"
+  a1-1→a1
+  If a1=1
+    Goto θ
+  Goto z
+  Lbl y
+  RplcPic znl,32,bx-12
+  RclPic zb3b,44,bx-12
+  zrumble(5)
+  RplcPic znl,20,bx
+  zrumble(5)
+  Text "YOU Win!   CPU Lose!"
+  b1-1→b1
+  If b1=1
+    Goto θ
+  Lbl z
+  ClrDraw
+  DelVar a2,ax,b2,bx
+  setFold(main)
+  setGraph("axes","ON")
+  setMode("Split 1 App","Home")
+EndPrgm

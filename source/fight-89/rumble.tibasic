@@ -1,0 +1,10 @@
+rumble()
+Prgm
+  Local scr,x,y
+  StoPic scr
+  For x,1,5
+    For y,2,0,⁻2
+      RplcPic scr,y,0
+    EndFor
+  EndFor
+EndPrgm

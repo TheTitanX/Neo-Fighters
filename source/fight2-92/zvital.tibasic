@@ -1,0 +1,18 @@
+zvital(player,y)
+Prgm
+  Local player,x,y
+  If player=1 Then
+    For x,103-a2,(103-a2)+y
+      If x≥103
+        Exit
+      PxlLine 3,x,5,x
+    EndFor
+  EndIf
+  If player=2 Then
+    For x,135+b2,(135+b2)-y,⁻1
+      If x≤135
+        Exit
+      PxlLine 3,x,5,x
+    EndFor
+  EndIf
+EndPrgm

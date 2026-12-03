@@ -1,0 +1,408 @@
+exe()
+Prgm
+  Local a,b,c,d,e,f,g,h,i,j,r,x,y,z
+  setFold(fight)
+  setMode("Graph","FUNCTION")
+  setMode("Split Screen","FULL")
+  setGraph("Axes","OFF")
+  PlotsOff
+  FnOff
+  ZoomStd
+  ZoomSqr
+  ClrDraw
+  2→g
+  2→h
+  0→r
+  Dialog
+    Title "Nℯ°-FIGHTERS v92.1"
+    Text "By Michael Lee Brunner"
+    Text "©1999 Titan Entertainment"
+  EndDlog
+  Lbl θ
+  ClrDraw
+  r+1→r
+  23→a
+  199→b
+  17→c
+  17→d
+  0→e
+  0→f
+  RclPic top
+  RclPic bot,82,0
+  RclPic fc1,32,a
+  RclPic tr1,48,a
+  RclPic lg1,64,a
+  RclPic fc2,32,b
+  RclPic tr1,48,b
+  RclPic lg1,64,b
+  If g=1
+    RclPic vic,13,191
+  If h=1
+    RclPic vic,13,40
+  Text "Round "&string(r)
+  Lbl a
+  PxlText 91,17,string(e)
+  PxlText 91,216,string(f)
+  If c≤0
+    Goto x
+  If d≤0
+    Goto y
+  getkey()→i
+  If i=113
+    Goto a11
+  If i=119
+    Goto a12
+  If i=97
+    Goto a15
+  If i=13
+    Pause
+  If i=264
+    Goto z
+  If (i=337) and (a≠7) Then
+    For x,32,64,16
+      RplcPic nil,x,a
+    EndFor
+    a-16→a
+    RclPic fc1,32,a
+    RclPic tr1,48,a
+    RclPic lg1,64,a
+  EndIf
+  If (i=340) and (a≠(b-32)) Then
+    For x,32,64,16
+      RplcPic nil,x,a
+    EndFor
+    a+16→a
+    RclPic fc1,32,a
+    RclPic tr1,48,a
+    RclPic lg1,64,a
+  EndIf
+  If ((i=268) and (e≥1)) and (c≠17) Then
+    For x,⁻3-c,(⁻3-c)-1,⁻0.02
+      Line x,8.8,x,8.2,0
+    EndFor
+    c+1→c
+    e-1→e
+  EndIf
+  If (i=269) and (e≥2)
+    Goto a42
+  If (i=270) and (e≥3)
+    Goto a43
+  If (i=271) and (e≥3)
+    Goto aa43
+  If (((i=272) and (d=1)) and (e≥3)) and (h=1)
+    Goto a33
+  If (((i=273) and (d=1)) and (e≥4)) and (h=1)
+    Goto a44
+  If (((i=274) and (d=1)) and (e≥4)) and (h=1)
+    Goto aa44
+  If (((i=275) and (d=1)) and (e≥5)) and (h=1)
+    Goto a45
+  Lbl b
+  rand(9)→j
+  If (j=1) and (b≠(a+32)) Then
+    For x,32,64,16
+      RplcPic nil,x,b
+    EndFor
+    b-16→b
+    RclPic fc2,32,b
+    RclPic tr1,48,b
+    RclPic lg1,64,b
+  EndIf
+  If (j=2) and (b≠215) Then
+    For x,32,64,16
+      RplcPic nil,x,b
+    EndFor
+    b+16→b
+    RclPic fc2,32,b
+    RclPic tr1,48,b
+    RclPic lg1,64,b
+  EndIf
+  If j=3
+    Goto a3
+  If j=4
+    Goto a4
+  If j=5
+    Goto a5
+  If ((j=6) and (f≥1)) and (d≠17) Then
+    For x,3+d,(3+d)+1,0.02
+      Line x,8.8,x,8.2,0
+    EndFor
+    d+1→d
+    f-1→f
+  EndIf
+  If (j=7) and (f≥3)
+    Goto a7
+  If (((j=8) and (c=1)) and (f≥4)) and (g=1)
+    Goto a8
+  Goto a
+  Lbl a3
+  RclPic fst,48,b-16
+  If b=(a+32) Then
+    rumble()
+    For x,⁻3-c,(⁻3-c)+1,0.02
+      Line x,8.8,x,8.2
+    EndFor
+    c-1→c
+    If f≠9
+      f+1→f
+  Else
+    delay()
+  EndIf
+  RplcPic nil,48,b-16
+  Goto a
+  Lbl a4
+  RplcPic lg2,64,b
+  RclPic lg4,48,b-16
+  If b=(a+32) Then
+    rumble()
+    For x,⁻3-c,(⁻3-c)+1,0.02
+      Line x,8.8,x,8.2
+    EndFor
+    c-1→c
+    If f≠9
+      f+1→f
+  Else
+    delay()
+  EndIf
+  RplcPic lg1,64,b
+  RplcPic nil,48,b-16
+  Goto a
+  Lbl a5
+  RclPic fst,48,b-16
+  For x,b-32,a+16,⁻16
+    RclPic fbl,48,x
+    For y,1,10
+    EndFor
+    RplcPic nil,48,x
+  EndFor
+  rumble()
+  For x,⁻3-c,(⁻3-c)+1,0.02
+    Line x,8.8,x,8.2
+  EndFor
+  c-1→c
+  If f≠9
+    f+1→f
+  RplcPic nil,48,b-16
+  Goto a
+  Lbl a7
+  RclPic fst,48,b-16
+  For x,1,24
+    PxlCrcl 56,a+8,x
+  EndFor
+  rumble()
+  For x,1,24
+    PxlCrcl 56,a+8,x,0
+  EndFor
+  rumble()
+  RclPic fc1,32,a
+  RclPic tr1,48,a
+  RclPic lg1,64,a
+  For x,⁻3-c,(⁻3-c)+3,0.02
+    Line x,8.8,x,8.2
+  EndFor
+  RplcPic nil,48,b-16
+  c-3→c
+  f-3→f
+  Goto b
+  Lbl a8
+  RclPic lg4,32,b-16
+  delay()
+  RplcPic nil,32,a
+  RplcPic fc2,48,a
+  RplcPic tr1,64,a
+  rumble()
+  RplcPic nil,48,a
+  RplcPic fc2,64,a
+  rumble()
+  RplcPic nil,64,a
+  rumble()
+  Text "Nℯ°-FATALITY  CPU Win!"
+  Goto z
+  Lbl a11
+  RclPic fst,48,a+16
+  If a=(b-32) Then
+    rumble()
+    For x,3+d,(3+d)-1,⁻0.02
+      Line x,8.8,x,8.2
+    EndFor
+    d-1→d
+    If e≠9
+      e+1→e
+  Else
+    delay()
+  EndIf
+  RplcPic nil,48,a+16
+  Goto b
+  Lbl a12
+  RplcPic lg2,64,a
+  RclPic lg3,48,a+16
+  If a=(b-32) Then
+    rumble()
+    For x,3+d,(3+d)-1,⁻0.02
+      Line x,8.8,x,8.2
+    EndFor
+    d-1→d
+    If e≠9
+      e+1→e
+  Else
+    delay()
+  EndIf
+  RplcPic lg1,64,a
+  RplcPic nil,48,a+16
+  Goto b
+  Lbl a15
+  RclPic fst,48,a+16
+  For x,a+32,b-16,16
+    RclPic fbl,48,x
+    For y,1,10
+    EndFor
+    RplcPic nil,48,x
+  EndFor
+  rumble()
+  For x,3+d,(3+d)-1,⁻0.02
+    Line x,8.8,x,8.2
+  EndFor
+  d-1→d
+  If e≠9
+    e+1→e
+  RplcPic nil,48,a+16
+  Goto b
+  Lbl a33
+  RclPic lg3,32,a+16
+  delay()
+  RplcPic fbl,32,b
+  rumble()
+  RplcPic nil,32,b
+  rumble()
+  Text "Nℯ°-FATALITY  YOU Win!"
+  Goto z
+  Lbl a42
+  For x,a+16,b-16,16
+    RclPic fst,48,x
+  EndFor
+  For x,b,a+48,⁻16
+    For y,32,64,16
+      RplcPic nil,y,b
+    EndFor
+    b-16→b
+    RclPic fc2,32,b
+    RclPic tr1,48,b
+    RclPic lg1,64,b
+  EndFor
+  RplcPic nil,48,a+16
+  RclPic lg3,32,a+16
+  rumble()
+  RplcPic nil,32,a+16
+  RclPic fst,48,a+16
+  rumble()
+  RplcPic nil,48,a+16
+  RclPic lg3,32,a+16
+  rumble()
+  For x,3+d,(3+d)-2,⁻0.02
+    Line x,8.8,x,8.2
+  EndFor
+  d-2→d
+  e-2→e
+  RplcPic nil,32,a+16
+  Goto a
+  Lbl a43
+  For x,a+16,b-16,16
+    RclPic fst,48,x
+  EndFor
+  For x,1,5
+    For y,32,64,16
+      RplcPic nil,y,b
+    EndFor
+    rumble()
+    RclPic fc2,32,b
+    RclPic tr1,48,b
+    RclPic lg1,64,b
+  EndFor
+  For x,a+16,b-16,16
+    RplcPic nil,48,x
+  EndFor
+  For x,3+d,(3+d)-3,⁻0.02
+    Line x,8.8,x,8.2
+  EndFor
+  d-3→d
+  e-3→e
+  Goto a
+  Lbl aa43
+  RclPic fst,48,a+16
+  For x,1,24
+    PxlCrcl 56,b+8,x
+  EndFor
+  rumble()
+  For x,1,24
+    PxlCrcl 56,b+8,x,0
+  EndFor
+  rumble()
+  RclPic fc2,32,b
+  RclPic tr1,48,b
+  RclPic lg1,64,b
+  For x,3+d,(3+d)-3,⁻0.02
+    Line x,8.8,x,8.2
+  EndFor
+  RplcPic nil,48,a+16
+  d-3→d
+  e-3→e
+  Goto a
+  Lbl a44
+  RclPic lg3,32,a+16
+  For x,a+32,215,16
+    For y,32,64,16
+      RplcPic fbl,y,x
+    EndFor
+    rumble()
+    For y,32,64,16
+      RplcPic nil,y,x
+    EndFor
+  EndFor
+  Text "Nℯ°-FATALITY  YOU Win!"
+  Goto z
+  Lbl aa44
+  RclPic lg3,32,a+16
+  delay()
+  RplcPic nil,32,b
+  RplcPic fc2,48,b
+  RplcPic tr1,64,b
+  rumble()
+  RplcPic nil,48,b
+  RplcPic fc2,64,b
+  rumble()
+  RplcPic nil,64,b
+  rumble()
+  Text "Nℯ°-FATALITY  YOU Win!"
+  Goto z
+  Lbl a45
+  For x,a+16,b-16,16
+    RclPic fst,32,x
+  EndFor
+  For x,b,a+32,⁻16
+    RplcPic nil,32,b
+    b-16→b
+    RclPic fc2,32,b
+  EndFor
+  RplcPic nil,32,b
+  Text "Nℯ°-FATALITY  YOU Win!"
+  Goto z
+  Lbl x
+  Text "YOU Lose!   CPU Win!"
+  If g=2 Then
+    g-1→g
+    Goto θ
+  EndIf
+  Goto z
+  Lbl y
+  Text "YOU Win!   CPU Lose!"
+  If h=2 Then
+    h-1→h
+    Goto θ
+  EndIf
+  Lbl z
+  ClrDraw
+  setFold(main)
+  setGraph("Axes","ON")
+  ZoomStd
+  setMode("Split 1 App","Home")
+EndPrgm
