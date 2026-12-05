@@ -1,10 +1,10 @@
 # Neo-Fighters 68K proof of concept
 
-A native Motorola 68000 sparring prototype for the TI-89, based on Michael Lee Brünner's [Neo-Fighters and Neo-Fighters II](../../README.md). It combines the original's two-life-bar and Neo-energy system with the sequel's four supers and four finishers. The dummy never attacks. Some moves pull or knock it out of position.
+A native Motorola 68000 sparring prototype for the TI-89, based on Michael Brunner's [Neo-Fighters and Neo-Fighters II](../../README.md). It combines the original's two-life-bar and Neo-energy system with the sequel's four supers and four finishers. The dummy never attacks. Some moves pull or knock it out of position.
 
 ## Generative AI disclosure
 
-This experimental port was generated using generative AI (OpenAI ChatGPT) under Michael Lee Brünner’s direction. The generated material includes the prototype assembly code, build scripts, new graphics, animation preview, and instructions. The original TI-BASIC games were written by Brünner. The prototype bundles the separately credited GCC4TI grayscale driver.
+This experimental port was generated using generative AI (OpenAI ChatGPT) under Michael Brunner’s direction. The generated material includes the prototype assembly code, build scripts, new graphics, animation preview, and instructions. The original TI-BASIC games were written by Brunner. The prototype bundles the separately credited GCC4TI grayscale driver.
 
 [Download the TI-89 program](NEOFIGHT.89z) · [View the title screen](previews/NEOFIGHT-title.png)
 
@@ -62,4 +62,4 @@ The title uses the GCC4TI grayscale driver by Thomas Nussbaumer and contributors
 
 ## Verification
 
-The calculator file was loaded through the link interface in a full TI-89 AMS emulator. Both HW1 and emulated HW2 advanced the title's grayscale planes and returned to AMS on one Esc press from the title and the arena. Separate 68000 smoke tests exercised the individual move timelines and rendered their animation frames. Michael Lee Brünner also tested this build on his TI-89 running AMS 2.09.
+The calculator file was loaded through the link interface in a full TI-89 AMS emulator. Both HW1 and emulated HW2 advanced the title's grayscale planes and returned to AMS on one Esc press from the title and the arena. Separate 68000 smoke tests exercised the individual move timelines and rendered their animation frames. Michael Brunner also tested this build on his TI-89 running AMS 2.09.

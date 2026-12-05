@@ -1,6 +1,6 @@
 # Neo-Fighters
 
-Neo-Fighters is a single-player TI-BASIC fighting game developed by Michael Lee Brünner in high school and originally distributed under the Titan Entertainment name. Land attacks to build Neo energy, spend it on super moves, and finish the computer opponent with a fatality. This archive brings together Neo-Fighters and Neo-Fighters II for the TI-89 and TI-92.
+Neo-Fighters is a single-player TI-BASIC fighting game developed by Michael Brunner in high school and originally distributed under the Titan Entertainment name. Land attacks to build Neo energy, spend it on super moves, and finish the computer opponent with a fatality. This archive brings together Neo-Fighters and Neo-Fighters II for the TI-89 and TI-92.
 
 ## Downloads
 
@@ -24,13 +24,13 @@ Each guide covers installation, controls, the contents of the calculator group, 
 | Neo-Fighters II v89.0 for TI-89 | [TI-89 guide](docs/fight2-89.md) | [Source and readme](source/fight2-89) |
 | Neo-Fighters II v92.0 for TI-92 | [TI-92 guide](docs/fight2-92.md) | [Source and readme](source/fight2-92) |
 
-The source listings were decoded from the tokenized programs inside the original groups. They use UTF-8, one statement per line, and indentation and parentheses to show program structure. Transfer the original group for play. It contains the native programs, picture variables, and the calculator’s text readme.
+The source listings were decoded from the tokenized programs inside the original groups. They use UTF-8, one statement per line, and indentation and parentheses to show program structure. The source listings use Michael Brunner in the title-screen credits. Transfer the original group for play. It contains the native programs, picture variables, and the calculator’s text readme.
 
 The decoding was cross-checked against the [GCC4TI expression and instruction tags](https://github.com/debrouxl/gcc4ti/blob/4cb128b04a3776b5889ba700428957d87de80601/trunk/tigcc/include/C/estack.h), [TIEdit’s detokenizer](https://github.com/Jeff-Birt/TIEdit/blob/474eca4bd65d7fffe63d5e9d723080e30ce4e0c6/detokenize.vb), and [libticonv’s TI-9x character table](https://github.com/debrouxl/tilibs/blob/6dba390e7390c4b98ae96287b39a3971c331fbef/libticonv/trunk/src/charset.cc).
 
 ## TI-89 assembly proof of concept
 
-This experimental Motorola 68000 port was generated using generative AI (OpenAI ChatGPT) under Michael Lee Brünner’s direction. It includes a grayscale title screen, a sparring arena, and eight animated super moves and finishers.
+This experimental Motorola 68000 port was generated using generative AI (OpenAI ChatGPT) under Michael Brunner’s direction. It includes a grayscale title screen, a sparring arena, and eight animated super moves and finishers.
 
 [Play and build instructions](poc/ti89-assembly/README.md) · [TI-89 program](poc/ti89-assembly/NEOFIGHT.89z) · [Assembly source and build files](poc/ti89-assembly) · [Move animation GIF](poc/ti89-assembly/previews/NEOFIGHT-moves.gif)
 
