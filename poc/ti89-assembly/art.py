@@ -70,6 +70,8 @@ def arena():
     return im
 
 def fighter(pose):
+    facing_left = pose in ("cpu", "hit", "cpu_punch", "cpu_kick")
+    pose = pose.removeprefix("cpu_")
     im=Image.new("L",(32,36),0)
     d=ImageDraw.Draw(im)
     # Value 0 is transparent. Values 1 and 2 are white and black.
@@ -94,7 +96,7 @@ def fighter(pose):
     d.polygon([(hx-4,3),(hx+2,2),(hx+4,4),(hx+3,8),(hx-2,9),(hx-4,7)],fill=1)
     d.line((hx-1,5,hx+5,5),fill=2,width=2)
     d.point((hx+4,6),fill=1)
-    if pose in ("cpu","hit"):
+    if facing_left:
         im=ImageOps.mirror(im)
         d=ImageDraw.Draw(im)
         d.line((11,4,16,7),fill=2)
@@ -141,7 +143,7 @@ def main():
                 plane.putpixel((x,y),rank<levels[opening.getpixel((x,y))])
         (OUT/f"title-{name}.bin").write_bytes(packed(plane,bool))
     (OUT/"arena.bin").write_bytes(packed(arena(),bool))
-    (OUT/"sprites.bin").write_bytes(b"".join(sprite_bytes(fighter(p)) for p in ("idle","punch","kick","cast","cpu","hit")))
+    (OUT/"sprites.bin").write_bytes(b"".join(sprite_bytes(fighter(p)) for p in ("idle","punch","kick","cast","cpu","hit","cpu_punch","cpu_kick")))
     (OUT/"font.bin").write_bytes(glyphs())
     pixels=opening.point([255,180,90,0]+[0]*252)
     pixels.resize((640,400),Image.Resampling.NEAREST).save(OUT/"NEOFIGHT-title.png")

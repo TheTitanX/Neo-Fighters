@@ -18,7 +18,7 @@ chain_column:
         moveq   #0,%d1
         move.b  (%a0,%d0.w),%d1
         ext.w   %d1
-        moveq   #DUMMY_X,%d3
+        move.w  O_CX(%a6),%d3
         tst.w   %d1
         bmi.s   1f
         move.w  O_PX(%a6),%d0
@@ -30,6 +30,9 @@ chain_column:
         mulu.w  %d0,%d1
         lsr.w   #4,%d1
 1:      sub.w   %d1,%d3
+        cmpi.w  #128,%d3
+        bls.s   2f
+        move.w  #128,%d3
 2:      rts
 chain_motion:
         .byte 0,0,1,2,4,6,8,10,12,14,15,16,16,15,13,10
@@ -46,12 +49,22 @@ draw_dummy:
 normal_dummy:
         tst.w   O_HP(%a6)
         beq.s   skip_dummy
-        moveq   #DUMMY_X,%d3
+        move.w  O_CX(%a6),%d3
         tst.b   O_HIT(%a6)
-        beq.s   idle_dummy
+        beq.s   opponent_pose
         addq.w  #4,%d3
 hit_dummy:
         lea     (sprite_data+5*288,%pc),%a2
+        moveq   #40,%d4
+        bra     sprite
+opponent_pose:
+        moveq   #0,%d0
+        move.b  O_CPUPOSE(%a6),%d0
+        beq.s   idle_dummy
+        subq.w  #1,%d0
+        mulu.w  #288,%d0
+        lea     (sprite_data+6*288,%pc),%a2
+        adda.w  %d0,%a2
         moveq   #40,%d4
         bra     sprite
 idle_dummy:
@@ -70,7 +83,7 @@ chain_dummy:
 
 fatal_dummy:
         bsr     fx_age
-        moveq   #DUMMY_X,%d3
+        move.w  O_CX(%a6),%d3
         cmpi.b  #8,O_FX(%a6)
         beq.s   blade_dummy
         cmpi.b  #7,O_FX(%a6)
@@ -128,7 +141,7 @@ blade_dummy:
         lea     (sprite_data+4*288,%pc),%a2
         moveq   #17,%d5
         bsr     sprite_rows
-        moveq   #DUMMY_X,%d3
+        move.w  O_CX(%a6),%d3
         sub.w   (%sp)+,%d3
         lea     (sprite_data+4*288+18*8,%pc),%a2
         moveq   #58,%d4
@@ -155,7 +168,8 @@ fx_anti:
         blo.s   1f
         subq.w  #5,%d0
 1:      lea     (anti_art,%pc),%a2
-        moveq   #103,%d6
+        move.w  O_CX(%a6),%d6
+        subi.w  #8,%d6
         moveq   #33,%d7
         bra     effect_cel
 
@@ -195,7 +209,8 @@ fx_chain:
 fx_zap:
         andi.w  #3,%d0
         lea     (zap_art,%pc),%a2
-        moveq   #107,%d6
+        move.w  O_CX(%a6),%d6
+        subi.w  #4,%d6
         moveq   #26,%d7
         bra     effect_cel
 
@@ -215,7 +230,8 @@ fx_hydra:
         bhs.s   1f
         divu.w  #3,%d0
         lea     (hydra_art,%pc),%a2
-        moveq   #68,%d6
+        move.w  O_CX(%a6),%d6
+        subi.w  #43,%d6
         moveq   #27,%d7
         bra     effect_cel
 1:      subi.w  #18,%d0
@@ -223,7 +239,8 @@ fx_hydra:
         cmpi.w  #4,%d0
         bhi.s   2f
         lea     (burst_art,%pc),%a2
-        moveq   #102,%d6
+        move.w  O_CX(%a6),%d6
+        subi.w  #9,%d6
         moveq   #32,%d7
         bra     effect_cel
 2:      rts
@@ -237,13 +254,15 @@ fx_flare:
         andi.w  #1,%d0
         addq.w  #5,%d0
 1:      lea     (flames_art,%pc),%a2
-        moveq   #100,%d6
+        move.w  O_CX(%a6),%d6
+        subi.w  #11,%d6
         moveq   #29,%d7
         bra     effect_cel
 2:      lsr.w   #1,%d0
         andi.w  #3,%d0
         lea     (ash_art,%pc),%a2
-        moveq   #104,%d6
+        move.w  O_CX(%a6),%d6
+        subi.w  #7,%d6
         moveq   #49,%d7
         bra     effect_cel
 
@@ -257,7 +276,8 @@ fx_death:
         add.w   %d0,%d7
         andi.w  #3,%d0
         lea     (dust_art,%pc),%a2
-        moveq   #105,%d6
+        move.w  O_CX(%a6),%d6
+        subi.w  #6,%d6
         bra     effect_cel
 1:      rts
 
@@ -267,7 +287,8 @@ fx_blade:
         bne.s   2f
         subq.w  #1,%d0
 2:      lea     (slash_art,%pc),%a2
-        moveq   #91,%d6
+        move.w  O_CX(%a6),%d6
+        subi.w  #20,%d6
         moveq   #27,%d7
         bra     effect_cel
 1:      rts
@@ -427,7 +448,12 @@ cel_done:
 | Draw a clipped horizontal span. D0=x, D1=y, D2=width, D3=ink.
 | Full bytes keep the wider beam and flame cels fast.
 effect_span:
-        cmpi.w  #160,%d0
+        tst.w   %d0
+        bpl.s   8f
+        add.w   %d0,%d2
+        ble.s   6f
+        moveq   #0,%d0
+8:      cmpi.w  #160,%d0
         bhs.s   6f
         add.w   %d0,%d2
         cmpi.w  #160,%d2

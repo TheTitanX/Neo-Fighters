@@ -1,10 +1,10 @@
 # Neo-Fighters 68K proof of concept
 
-A native Motorola 68000 sparring prototype for the TI-89, based on Michael Brunner's [Neo-Fighters and Neo-Fighters II](../../README.md). It combines the original's two-life-bar and Neo-energy system with the sequel's four supers and four finishers. The dummy never attacks. Some moves pull or knock it out of position.
+A native Motorola 68000 sparring prototype for the TI-89, based on Michael Lee Brünner's [Neo-Fighters and Neo-Fighters II](../../README.md). It combines the original's two-life-bar and Neo-energy system with the sequel's four supers and four finishers. The opponent advances, backs away, and uses punches and kicks at close range.
 
 ## Generative AI disclosure
 
-This experimental port was generated using generative AI (OpenAI ChatGPT) under Michael Brunner’s direction. The generated material includes the prototype assembly code, build scripts, new graphics, animation preview, and instructions. The original TI-BASIC games were written by Brunner. The prototype bundles the separately credited GCC4TI grayscale driver.
+This experimental port was generated using generative AI (OpenAI ChatGPT) under Michael Lee Brünner’s direction. The generated material includes the prototype assembly code, build scripts, new graphics, animation preview, and instructions. The original TI-BASIC games were written by Brünner. The prototype bundles the separately credited GCC4TI grayscale driver.
 
 [Download the TI-89 program](NEOFIGHT.89z) · [View the title screen](previews/NEOFIGHT-title.png)
 
@@ -16,37 +16,40 @@ Transfer [NEOFIGHT.89z](NEOFIGHT.89z) to the calculator with compatible TI link 
 
 ## Controls
 
-| Key | Move |
-| --- | --- |
-| Left / Right | Move |
-| 2nd | Punch |
-| Diamond | Kick |
-| Down, then Right + 2nd | Neo fireball |
-| Home | Anti-Neo (2 Neo energy) |
-| Mode | Chain (2) |
-| Catalog | Zap (3) |
-| Backspace | Hyper-Neo (3) |
-| X | Hydra Blast (3) |
-| Y | Flares (4) |
-| Z | Death Beam (4) |
-| T | Blade (5) |
-| Enter | Pause / resume |
-| Esc | Exit to AMS |
-| F1 | Reset the sparring session |
-| F2 | Set up finisher practice |
+| Input | Move | Neo cost |
+| --- | --- | ---: |
+| Left or Right | Walk | |
+| Left, Left or Right, Right | Dash | |
+| 2nd | Punch | |
+| Diamond | Kick | |
+| Down, Right + 2nd | Neo Fireball | 0 |
+| Down, Down + Diamond | Anti-Neo | 3 |
+| Left, Right + Diamond | Chain | 6 |
+| Up, Down + 2nd | Zap | 6 |
+| Left, Down, Right + 2nd | Hyper-Neo | 9 |
+| Down, Right, Down, Right + 2nd | Hydra Blast | 0 |
+| Down, Up, Down, Up + Diamond | Flare | 0 |
+| Left, Right, Left, Right + 2nd | Death Beam | 0 |
+| Left, Right, Left + Diamond | Blade | 0 |
+| Enter | Pause or resume | |
+| Esc | Exit to AMS | |
+| F1 | Reset the fight | |
+| F2 | Practice finishers | |
 
-Tap Down, then press and hold Right and 2nd together within roughly half a second. If you press 2nd slightly before Right, the game waits briefly to see whether you complete the chord. The letter keys use the TI-89's printed alpha legends directly, so you can press those physical keys without first pressing Alpha.
+Tap each direction in order and hold the final direction with 2nd or Diamond. Release Down between the two taps for Anti-Neo. A dash covers four of the original two-pixel movement steps, limited by the arena edge or the opponent. Holding an arrow walks at three pixels per tick.
 
-Punch and kick require close range. Landing a punch, a kick, or a fireball gains one Neo energy, up to nine. The four supers use the same keys as Neo-Fighters II. The four finishers also need the dummy to be on its last bar with ten or fewer HP. F2 gives the player nine Neo energy and puts the dummy at exactly ten HP on its last bar. Press F2 again before trying the next finisher.
+Punch and kick require close range. Landing a punch, kick, or fireball earns one Neo, up to nine. Anti-Neo empties the opponent's Neo meter and deals zero damage. Chain deals 15 damage, Zap deals 20, and Hyper-Neo deals 25.
+
+Finishers require the opponent to be on their last life bar with 10 HP or less. F2 sets the opponent to 10 HP on their last bar, gives the player zero Neo, and pauses the opponent AI for practice. Press F2 again before trying another finisher. F1 starts a regular fight.
 
 ## Move animation update
 
 - Anti-Neo drains the CPU meter between two rippling bars.
-- Chain pulls the dummy into punch range. Damage lands on contact and the dummy recoils past its starting point before settling.
+- Chain pulls the opponent into punch range. Damage lands on contact and the opponent recoils past its starting point before settling.
 - Zap strikes with a branching lightning bolt.
 - Hyper-Neo charges a bright orb, then fires a broad energy wave with a moving core.
 - Hydra Blast sends three energy heads into a converging explosion.
-- Flares rise from the ground and leave an ash pile.
+- Flare rises from the ground and leaves an ash pile.
 - Death Beam fills the arena's height and strips away the sprite two scanlines at a time.
 - Blade slices through the torso. The two halves drift apart for about one second, flash twice, and disappear.
 
@@ -62,4 +65,4 @@ The title uses the GCC4TI grayscale driver by Thomas Nussbaumer and contributors
 
 ## Verification
 
-The calculator file was loaded through the link interface in a full TI-89 AMS emulator. Both HW1 and emulated HW2 advanced the title's grayscale planes and returned to AMS on one Esc press from the title and the arena. Separate 68000 smoke tests exercised the individual move timelines and rendered their animation frames. Michael Brunner also tested this build on his TI-89 running AMS 2.09.
+The calculator file was loaded through the link interface in a full TI-89 AMS emulator. Both HW1 and emulated HW2 advanced the title's grayscale planes and returned to AMS on one Esc press from the title and the arena. Separate 68000 smoke tests exercised the individual move timelines and rendered their animation frames. Michael Lee Brünner also tested this build on his TI-89 running AMS 2.09.
