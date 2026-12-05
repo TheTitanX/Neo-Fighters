@@ -62,4 +62,4 @@ The title uses the GCC4TI grayscale driver by Thomas Nussbaumer and contributors
 
 ## Verification
 
-The calculator file was loaded through the link interface in a full TI-89 AMS emulator. Both HW1 and emulated HW2 advanced the title's grayscale planes and returned to AMS on one Esc press from the title and the arena. Separate 68000 smoke tests exercised the individual move timelines and rendered their animation frames. The game in this bundle has not been tested on physical hardware.
+The calculator file was loaded through the link interface in a full TI-89 AMS emulator. Both HW1 and emulated HW2 advanced the title's grayscale planes and returned to AMS on one Esc press from the title and the arena. Separate 68000 smoke tests exercised the individual move timelines and rendered their animation frames. Michael Lee Brünner also tested this build on his TI-89 running AMS 2.09.
