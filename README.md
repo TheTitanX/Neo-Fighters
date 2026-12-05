@@ -28,6 +28,12 @@ The source listings were decoded from the tokenized programs inside the original
 
 The decoding was cross-checked against the [GCC4TI expression and instruction tags](https://github.com/debrouxl/gcc4ti/blob/4cb128b04a3776b5889ba700428957d87de80601/trunk/tigcc/include/C/estack.h), [TIEdit’s detokenizer](https://github.com/Jeff-Birt/TIEdit/blob/474eca4bd65d7fffe63d5e9d723080e30ce4e0c6/detokenize.vb), and [libticonv’s TI-9x character table](https://github.com/debrouxl/tilibs/blob/6dba390e7390c4b98ae96287b39a3971c331fbef/libticonv/trunk/src/charset.cc).
 
+## TI-89 assembly proof of concept
+
+This experimental Motorola 68000 port was generated using generative AI (OpenAI ChatGPT) under Michael Lee Brünner’s direction. It includes a grayscale title screen, a sparring arena, and eight animated super moves and finishers.
+
+[Play and build instructions](poc/ti89-assembly/README.md) · [TI-89 program](poc/ti89-assembly/NEOFIGHT.89z) · [Assembly source and build files](poc/ti89-assembly) · [Move animation GIF](poc/ti89-assembly/previews/NEOFIGHT-moves.gif)
+
 ## Archive notes
 
 The four groups in `groups/` are from the author's copies. Each is byte-for-byte identical to its counterpart inside the original ZIP from [the author's ticalc.org page](https://www.ticalc.org/archives/files/authors/30/3050.html). The historical ZIPs retain their original contents, including the readmes.
